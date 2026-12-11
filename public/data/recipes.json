@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "name": "Oatmeal with banana and peanut butter",
+    "mealType": "breakfast",
+    "ingredients": [
+      { "name": "oats", "grams": 80 },
+      { "name": "milk", "grams": 250 },
+      { "name": "banana", "grams": 120 },
+      { "name": "peanut butter", "grams": 15 }
+    ],
+    "calories": 633,
+    "protein": 26
+  },
+  {
+    "id": 2,
+    "name": "Chicken breast with rice and broccoli",
+    "mealType": "lunch",
+    "ingredients": [
+      { "name": "chicken breast", "grams": 200 },
+      { "name": "rice", "grams": 250 },
+      { "name": "broccoli", "grams": 150 },
+      { "name": "olive oil", "grams": 10 }
+    ],
+    "calories": 796,
+    "protein": 72
+  },
+  {
+    "id": 3,
+    "name": "Salmon with potatoes and spinach",
+    "mealType": "dinner",
+    "ingredients": [
+      { "name": "salmon", "grams": 180 },
+      { "name": "potatoes", "grams": 250 },
+      { "name": "spinach", "grams": 60 },
+      { "name": "olive oil", "grams": 10 }
+    ],
+    "calories": 688,
+    "protein": 46
+  }
+]
