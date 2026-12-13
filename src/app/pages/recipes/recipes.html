@@ -1,11 +1,19 @@
 <h2>Recipes</h2>
-<p>Our recipe book has {{ recipes.value()?.length }} recipes.</p>
-<ul>
+@if (recipes.isLoading()){
+    <p>Loading recipes...</p>
+} @else if(recipes.error()){
+    <p>Sorry, recipes could not be loaded. Please try again later.</p>
+} @else{
+    <p>Our recipe book has {{ recipes.value()?.length }} recipes.</p>
+    <ul>
     @for (recipe of recipes.value(); track recipe.id){
         <li>
             <a routerLink="/recipes/{{recipe.id}}">{{
                 recipe.name}}
             </a>
         </li>
+    } @empty {
+        <li>No recipes yet.</li>
     }
 </ul>
+}

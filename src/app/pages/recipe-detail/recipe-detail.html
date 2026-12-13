@@ -1,7 +1,16 @@
-<h2>Recipe details</h2>
-<p>Showing recipe #{{ id() }}</p>
-<p>Dish name:{{recipe()?.name}}, proteins: {{recipe()?.protein}}, calories: {{recipe()?.calories}}.</p>
-<ul>
-    @for (ingredient of recipe()?.ingredients; track ingredient.name){
-    <li>{{ingredient.name}}: {{ingredient.grams}} grams</li>}
-</ul>
+@if (recipes.isLoading()){
+    <p>Loading...</p>
+} @else if(recipes.error()){
+    <p>Sorry, the recipe could not be loaded</p>
+}@else if (recipe(); as r) {
+  <h2>{{ r.name }}</h2>
+  <p>{{ r.protein }} g protein · {{ r.calories }} kcal</p>
+  <ul>
+    @for (ingredient of r.ingredients; track ingredient.name) {
+      <li>{{ ingredient.name }}: {{ ingredient.grams }} g</li>
+    }
+  </ul>
+} @else {
+    <h2>Recipe not found</h2>
+    <a routerLink="/recipes">Back to all recipes</a>
+}
