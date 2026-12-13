@@ -1,5 +1,5 @@
-import { Component, input } from '@angular/core';
-import { Recipe } from '../../models/recipe';
+import { Component, inject, input, computed } from '@angular/core';
+import { RecipeService } from '../../services/recipe-service';
 
 @Component({
   imports: [],
@@ -9,16 +9,10 @@ import { Recipe } from '../../models/recipe';
 })
 export class RecipeDetail {
   readonly id = input<string>();
-  protected readonly recipe: Recipe = {
-    id: 1,
-    name: 'Carbonara',
-    mealType: 'lunch',
-    ingredients: [
-      {name: 'Pasta', grams: 200},
-      {name: 'Eggs', grams: 20},
-      {name: 'Ham', grams: 30},
-    ],
-    calories: 800,
-    protein: 40
-  };
+  private readonly recipeService = inject(RecipeService);
+  
+  protected readonly recipe = computed(() =>
+    this.recipeService.recipes.value()?.find(r => r.id ===
+      Number(this.id()))
+  );
 }
