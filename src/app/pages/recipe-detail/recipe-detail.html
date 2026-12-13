@@ -2,6 +2,6 @@
 <p>Showing recipe #{{ id() }}</p>
 <p>Dish name:{{recipe()?.name}}, proteins: {{recipe()?.protein}}, calories: {{recipe()?.calories}}.</p>
 <ul>
-    @for (ingredient of recipe()?.ingredient; track ingredient.name){
+    @for (ingredient of recipe()?.ingredients; track ingredient.name){
     <li>{{ingredient.name}}: {{ingredient.grams}} grams</li>}
 </ul>
