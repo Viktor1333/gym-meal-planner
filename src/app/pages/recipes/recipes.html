@@ -7,11 +7,7 @@
     <p>Our recipe book has {{ recipes.value()?.length }} recipes.</p>
     <ul>
     @for (recipe of recipes.value(); track recipe.id){
-        <li>
-            <a routerLink="/recipes/{{recipe.id}}">{{
-                recipe.name}}
-            </a>
-        </li>
+        <li><app-recipe-card [recipe]="recipe"/></li>
     } @empty {
         <li>No recipes yet.</li>
     }
