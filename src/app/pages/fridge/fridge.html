@@ -1,1 +1,19 @@
 <h2>My Fridge</h2>
+<ul>
+    @for (ingredient of ingredients(); track ingredient.name) {
+      <li>{{ ingredient.name }}: {{ ingredient.grams }} g
+  <button type="button" (click)="remove(ingredient)">Remove {{ ingredient.name }}</button></li>
+    }@empty {
+        <li>Your fridge is empty</li>
+    }
+</ul>
+<button type="button" (click)="clear()">Clear fridge</button>
+<form (submit)="add($event)">
+  <label for="food-name">Food</label>
+  <input id="food-name" type="text" [formField]="foodForm.name" />
+
+  <label for="food-grams">Grams</label>
+  <input id="food-grams" type="number" [formField]="foodForm.grams" />
+
+  <button type="submit" [disabled]="foodForm().invalid()">Add food</button>
+</form>
