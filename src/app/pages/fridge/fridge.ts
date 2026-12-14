@@ -1,6 +1,7 @@
-import { Component, signal} from '@angular/core';
+import { Component, signal, inject} from '@angular/core';
 import { Ingredient } from '../../models/recipe';
 import { form, FormField, min, required } from '@angular/forms/signals';
+import { FridgeService } from '../../services/fridge-service';
 @Component({
   imports: [FormField],
   selector: 'app-fridge',
@@ -8,11 +9,8 @@ import { form, FormField, min, required } from '@angular/forms/signals';
   templateUrl: './fridge.html',
 })
 export class Fridge {
-  protected readonly ingredients = signal<Ingredient[]>([
-    {name: 'rice', grams: 300},
-    {name: 'chicken breast', grams: 350}
-  ]);
-
+   private readonly fridgeService = inject(FridgeService);
+  protected readonly ingredients = this.fridgeService.ingredients;
     protected clear() {
     this.ingredients.set([]);
   }
