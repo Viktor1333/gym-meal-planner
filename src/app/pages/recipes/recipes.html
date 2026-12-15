@@ -4,12 +4,25 @@
 } @else if(recipes.error()){
     <p>Sorry, recipes could not be loaded. Please try again later.</p>
 } @else{
-    <p>Our recipe book has {{ recipes.value()?.length }} recipes.</p>
+    <search>
+        <label for="recipe-search">Search</label>
+        <input id="recipe-search" type="search" [formField]="filterForm.search" />
+
+        <label for="meal-type">Meal</label>
+        <select id="meal-type" [formField]="filterForm.mealType">
+            <option value="">All meals</option>
+            <option value="breakfast">Breakfast</option>
+            <option value="lunch">Lunch</option>
+            <option value="dinner">Dinner</option>
+        </select>
+    </search>
+
+    <p>Showing {{ filteredRecipes()?.length }} of {{ recipes.value()?.length }} recipes.</p>
     <ul>
-    @for (recipe of recipes.value(); track recipe.id){
+    @for (recipe of filteredRecipes(); track recipe.id){
         <li><app-recipe-card [recipe]="recipe"/></li>
     } @empty {
-        <li>No recipes yet.</li>
+        <li>No recipes match your search.</li>
     }
 </ul>
 }
